@@ -45,8 +45,10 @@ button, a {transition: background-color .2s, color .2s, border-color .2s, transf
 .circle-btn:disabled { color: #9ba8b9; border-color: #dbe0e7 }
 .circle-btn:hover:not(:disabled) { background: var(--color-ink); border-color: var(--color-ink); color: white }
 .site-header { height: var(--header); box-shadow: 0 1px 0 #132e4b0a }
-.brand { width: clamp(110px, 9.3vw, 142px) }
-.brand svg { width:100%; height:auto }
+.brand { width:clamp(136px, 10.6vw, 162px) }
+.brand img { width:36%; height:auto; border-radius:50% }
+.brand svg { width:58%; height:auto }
+footer .brand img { box-shadow:0 0 0 1px #ffffff80 }
 .header-quote { min-height: 48px; padding-inline: 23px 19px; gap: 17px }
 .main-nav { display:flex; align-items:center; gap:clamp(22px, 2.95vw, 52px) }
 .nav-link { position:relative; padding: 12px 0; font-size:16px; font-weight:540; letter-spacing: -.015em }
@@ -145,7 +147,7 @@ h2 { font-size: clamp(38px,3.5vw,56px); font-weight:720; line-height:1.08; lette
 @media(max-width:739px) {
   :root { --section:60px; --header:68px; --gap:14px }
   .wrap { width:89% }
-  .brand { width:99px }
+  .brand { width:124px }
   .header-quote { min-height:39px; padding-inline:16px 12px; gap:9px; font-size:14px }
   .header-quote svg { width:17px }
   .hero { background:linear-gradient(170deg,#f0f7ff,#deedfd 60%,#d9eafb) }
@@ -187,7 +189,7 @@ h2 { font-size: clamp(38px,3.5vw,56px); font-weight:720; line-height:1.08; lette
   .section-header .circle-btn {width:36px;height:36px}
   .section-header > div {gap:5px}
   .header-layout > div:last-child {gap:6px}
-  .brand {width:87px}
+  .brand { width:110px }
 }
 @media(max-width:355px) {
   .section-header .circle-btn {display:none}

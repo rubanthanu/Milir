@@ -3,7 +3,7 @@ import '../styles/studio.css'
 
 export const metadata = {
   title: 'Milir Design — Printing, Graphic Design & Custom Gifts in Jaffna',
-  description: 'Personalised mugs, T-shirts, photo frames, business cards and more from Milir Design in Thirunelvely, Jaffna. Browse print samples and request a quote.',
+  description: 'Get photocopies, colour prints, personalised mugs, T-shirts, photo frames and business cards at Milir Design in Thirunelvely, Jaffna. Request a quote.',
   icons: { icon: { url: '/milir.svg', type: 'image/svg+xml' } },
 }
 

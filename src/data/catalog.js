@@ -47,6 +47,18 @@ export const services = [
     hint: 'Paper size, page count, colour and binding style',
     alt: 'Navy hardbound dissertation with gold lettering',
   },
+  {
+    id: 'photocopying', title: 'Photocopying',
+    description: 'Bring your original documents to the studio. For a quote, tell us how many pages you have and how many copies you need.',
+    hint: 'Paper size, page count and single or double-sided copies',
+    alt: 'Black-and-white copies of a report in a photocopier tray',
+  },
+  {
+    id: 'colour-prints', title: 'Colour prints',
+    description: 'Send us your document, presentation or artwork for colour printing. If only some pages need colour, list the page numbers.',
+    hint: 'Paper size, page count and which pages need colour',
+    alt: 'A stack of colour prints with orange hibiscus flowers on a deep blue background',
+  },
 ]
 
 export const otherServices = [
