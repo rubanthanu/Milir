@@ -23,7 +23,7 @@ The only page is `/` in `src/app/page.jsx`. Its sections keep the original fragm
 - `src/app/` contains the root layout, page composition and global CSS.
 - `src/components/layout/` contains the header and footer.
 - `src/components/sections/` contains a component for each page section.
-- `src/components/ui/` contains the wordmark, WhatsApp icon, quote buttons, form and shared quote state.
+- `src/components/ui/` contains the logo, WhatsApp icon, quote buttons, form and shared quote state.
 - `src/data/` holds contact details, services and gallery samples.
 - `src/lib/quoteLinks.js` builds the WhatsApp and email drafts.
 - `src/styles/` and `src/fonts/` contain the studio stylesheet and local font declarations.
@@ -32,7 +32,8 @@ The only page is `/` in `src/app/page.jsx`. Its sections keep the original fragm
 
 - Confirm that 077 0033 952 accepts WhatsApp requests and that milirdesign@gmail.com is the correct inbox. Both destinations are in `src/data/contact.js`.
 - Confirm the service descriptions, order steps and answers in `src/data/catalog.js`, `src/components/sections/OrderGuide.jsx` and `src/components/sections/FAQ.jsx` with the studio. The site quotes individual jobs and does not advertise past offers.
-- The wordmark in `src/components/ui/Logo.jsx` is drawn from the supplied references. The photos and sample projects are generated illustrations of print services. Replace them with approved work as needed. The original image prompts and file names are in [docs/images.md](docs/images.md). Product files live in `public/images/`.
+- The header, footer and browser tab use `public/milir.svg`, traced from Milir’s supplied Tamil logo. `src/components/ui/Logo.jsx` pairs the mark with the English lettering from Milir’s printed posts.
+- The photos and sample projects are generated illustrations of print services. Replace them with approved work as needed. The original image prompts and file names are in [docs/images.md](docs/images.md). Product files live in `public/images/`.
 - If you replace the main photo, update the product button positions in `src/components/sections/Hero.jsx`. Coordinates use percentages of image width and height.
 
 ## How requests work
