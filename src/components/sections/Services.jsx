@@ -1,8 +1,11 @@
-import { useState, useRef, useEffect } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
-import { services, otherServices } from './catalog'
+'use client'
 
-export function Services({ quote }) {
+import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
+import { services, otherServices } from '../../data/catalog'
+import { QuoteButton } from '../ui/QuoteButton'
+
+export function Services() {
   const [expanded, setExpanded] = useState(false)
   const [position, setPosition] = useState({ start: true, end: false })
   const rail = useRef(null)
@@ -46,18 +49,18 @@ export function Services({ quote }) {
       <div id="service-list">
         <div ref={rail} className={'services-rail ' + (expanded ? 'is-grid' : '')}>
           {services.map(({id,title,alt},index) => (
-            <button key={id} onClick={() => quote(id)} className="service-tile group text-left" aria-label={'Explore ' + title}>
+            <QuoteButton key={id} serviceId={id} className="service-tile group text-left" aria-label={'Explore ' + title}>
               <span className="service-image block overflow-hidden">
                 <img src={'/images/' + id + '.webp'} width="623" height="623" className="w-full object-cover transition-transform duration-500 group-hover:scale-105" alt={alt} loading={index < 4 ? 'eager' : 'lazy'}/>
               </span>
               <span className="service-title flex items-center justify-between gap-1 group-hover:text-blue">{title} <ArrowUpRight strokeWidth={1.8} /></span>
-            </button>
+            </QuoteButton>
           ))}
         </div>
         {expanded &&
           <div className="more-services">
-            {otherServices.map(item => <button key={item.id} onClick={() => quote(item.id)}
-              className="flex items-center justify-between gap-1 hover:text-blue">{item.title} <ArrowUpRight size={22}/></button>)}
+            {otherServices.map(item => <QuoteButton key={item.id} serviceId={item.id}
+              className="flex items-center justify-between gap-1 hover:text-blue">{item.title} <ArrowUpRight size={22}/></QuoteButton>)}
           </div>}
       </div>
     </section>

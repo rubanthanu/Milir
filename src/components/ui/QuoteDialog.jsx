@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Mail, Phone, X } from 'lucide-react'
-import { WhatsApp } from './Brand'
-import { allServices, international, phone, quoteLinks } from './catalog'
+import { allServices } from '../../data/catalog'
+import { international, phone } from '../../data/contact'
+import { quoteLinks } from '../../lib/quoteLinks'
+import { WhatsApp } from './WhatsApp'
 
 export function QuoteDialog({ request, onClose }) {
   const dialog = useRef(null)
@@ -34,7 +36,10 @@ export function QuoteDialog({ request, onClose }) {
 
   return (
     <dialog ref={dialog} className="quote-dialog" aria-labelledby="quote-title"
-      onClose={onClose} onClick={event => {
+      onClose={event => {
+        // Strict Mode can reopen the dialog before the previous close event arrives.
+        if (!event.currentTarget.open) onClose()
+      }} onClick={event => {
         if (event.target === dialog.current) dialog.current.close()
       }}>
       <div className="dialog-content">

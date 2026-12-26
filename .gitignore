@@ -1,8 +1,7 @@
 # Dependencies and build output
 node_modules/
+.next/
 dist/
-dist-ssr/
-.vite/
 coverage/
 
 # Local configuration and secrets

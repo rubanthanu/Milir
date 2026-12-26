@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
-@source "./";
-@import "./fonts/font.css";
+@source "../";
+@import "../fonts/font.css";
 
 @theme {
   --color-ink: #081d3b;

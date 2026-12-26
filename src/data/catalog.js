@@ -1,24 +1,3 @@
-export const phone = '077 0033 952'
-export const international = '94770033952'
-export const email = 'milirdesign@gmail.com'
-export const instagram = 'https://www.instagram.com/milirdesign/'
-export const googleMaps = 'https://maps.app.goo.gl/7i7ZuMkCMf8sCApK8'
-export const whatsapp = (message) => 'https://wa.me/' + international + '?text=' + encodeURIComponent(message)
-
-export function quoteLinks(title, quantity, notes) {
-  const text = [
-    'Hi Milir Design! Could you give me a quote for this project?',
-    'Service: ' + title,
-    'Quantity: ' + quantity,
-    notes.trim(),
-  ].filter(Boolean).join('\n')
-  const subject = encodeURIComponent('Quote request — ' + title)
-  return {
-    whatsapp: whatsapp(text),
-    email: 'mailto:' + email + '?subject=' + subject + '&body=' + encodeURIComponent(text),
-  }
-}
-
 export const services = [
   {
     id: 'cards', title: 'Business cards',

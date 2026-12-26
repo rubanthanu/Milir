@@ -1,0 +1,6 @@
+export const phone = '077 0033 952'
+export const international = '94770033952'
+export const email = 'milirdesign@gmail.com'
+export const instagram = 'https://www.instagram.com/milirdesign/'
+export const googleMaps = 'https://maps.app.goo.gl/7i7ZuMkCMf8sCApK8'
+export const googleMapsEmbed = 'https://www.google.com/maps/embed?origin=mfe&pb=!1m4!3m2!1m1!4s6566908606721298861!6i17!3m1!1sen!5m1!1sen'

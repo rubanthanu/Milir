@@ -56,7 +56,11 @@ summary::-webkit-details-marker { display:none }
 summary svg { flex-shrink:0; transition:transform .2s }
 details[open] svg { transform:rotate(45deg) }
 summary:hover, details[open] summary {color:var(--color-blue)}
-.closing .instructions { padding-block:clamp(55px,5vw,86px) }
+.closing .instructions { padding-block:clamp(55px,5vw,86px); row-gap:clamp(30px,3vw,48px) }
+.studio-map {
+  display:block; grid-column:1 / -1; width:100%; height:clamp(280px,26vw,380px);
+  border:0; border-radius:var(--radius)
+}
 .studio-location {display:inline-grid; grid-template-columns:auto 1fr; align-items:center; gap:6px 9px; margin-top:20px; color:#d9e8ff; font-size:18px}
 .studio-location span:last-child {grid-column:2; display:flex; align-items:center; gap:6px; color:white; font-size:15px; font-weight:550; text-decoration:underline; text-underline-offset:4px}
 .contact-links { display:grid; grid-template-columns:auto auto; gap:26px 20px }
