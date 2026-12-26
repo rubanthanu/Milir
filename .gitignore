@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+
+# Local development tools and downloaded skills
+/.local/
+/.taste-skill/
+/.agents/skills/
+
+# Generated site and source archives
+/milir-design-site.zip
+/milir-design-source.zip
+
+# Logs, editors and operating system files
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
