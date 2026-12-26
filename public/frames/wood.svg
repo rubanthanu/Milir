@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <defs>
+    <linearGradient id="bevel" x2="0" y2="1">
+      <stop stop-opacity=".32"/>
+      <stop offset=".05" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".15" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset=".81" stop-opacity=".03"/>
+      <stop offset=".89" stop-color="#fff" stop-opacity=".26"/>
+      <stop offset="1" stop-opacity=".43"/>
+    </linearGradient>
+    <clipPath id="mitre"><path d="M0 0H144L120 24H24Z"/></clipPath>
+    <g id="rail" clip-path="url(#mitre)">
+      <path fill="url(#bevel)" d="M0 0h144v24H0z"/>
+      <g fill="none" stroke="#3e1805" stroke-opacity=".26" stroke-width=".65">
+        <path d="M0 2Q32 5 56 3T144 4M0 7C45 5 69 11 98 7S132 5 144 6M0 13C42 14 49 9 81 13S119 11 144 12M0 20Q38 15 56 18T144 17"/>
+        <path d="M0 10C22 9 24 13 45 10S76 11 89 10S116 7 144 9M29 16Q45 12 61 16Q77 19 112 16" stroke-width="1.3" opacity=".64"/>
+      </g>
+      <path d="M0 5C63 6 100 3 144 5M0 14Q16 17 43 14T96 15T144 14M0 19Q37 18 55 20T144 19" fill="none" stroke="#fff1c2" stroke-opacity=".35" stroke-width=".8"/>
+    </g>
+  </defs>
+  <use href="#rail"/>
+  <use href="#rail" transform="rotate(90 72 72)"/>
+  <use href="#rail" transform="rotate(180 72 72)"/>
+  <use href="#rail" transform="rotate(270 72 72)"/>
+</svg>

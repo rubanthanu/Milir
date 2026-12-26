@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" width="768" height="768">
+  <defs>
+    <linearGradient id="gilt" x2="0" y2="1">
+      <stop stop-color="#704014"/>
+      <stop offset=".06" stop-color="#ffdf8a"/>
+      <stop offset=".12" stop-color="#fff3c5"/>
+      <stop offset=".2" stop-color="#b07b37"/>
+      <stop offset=".26" stop-color="#694120"/>
+      <stop offset=".3" stop-color="#e9c077"/>
+      <stop offset=".35" stop-color="#ffdf8d"/>
+      <stop offset=".55" stop-color="#ac6a29"/>
+      <stop offset=".62" stop-color="#6f3c0e"/>
+      <stop offset=".67" stop-color="#ffda7a"/>
+      <stop offset=".71" stop-color="#663b12"/>
+      <stop offset=".88" stop-color="#9f681f"/>
+      <stop offset=".93" stop-color="#ffe5a6"/>
+      <stop offset="1" stop-color="#73441b"/>
+    </linearGradient>
+    <radialGradient id="brass" cx=".36" cy=".28" r=".7">
+      <stop stop-color="#fff7c3"/>
+      <stop offset=".42" stop-color="#dfae58"/>
+      <stop offset="1" stop-color="#7c4012"/>
+    </radialGradient>
+    <pattern id="beads" width="8" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="38" r="3.9" fill="url(#brass)"/>
+    </pattern>
+    <g id="rail">
+      <path d="M0 0H768L720 48H48Z" fill="url(#gilt)"/>
+      <path d="M0 0H768L720 48H48Z" fill="url(#beads)"/>
+    </g>
+    <path id="shade" d="M0 0H768L720 48H48Z" fill="#391d04"/>
+  </defs>
+  <use href="#rail"/>
+  <use href="#rail" transform="rotate(90 384 384)"/>
+  <use href="#rail" transform="rotate(180 384 384)"/>
+  <use href="#rail" transform="rotate(270 384 384)"/>
+  <use href="#shade" opacity=".19" transform="rotate(90 384 384)"/>
+  <use href="#shade" opacity=".08" transform="rotate(180 384 384)"/>
+  <use href="#shade" opacity=".12" transform="rotate(270 384 384)"/>
+</svg>

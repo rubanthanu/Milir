@@ -40,7 +40,7 @@ The only page is `/` in `src/app/page.jsx`. Its sections keep the original fragm
 
 Visitors select a service, quantity and optional details. The site prepares a message for WhatsApp or the visitor’s email app. They can attach artwork, edit the draft and send it there. No form data or customer photos are stored on a server.
 
-The frame preview uses a temporary browser object URL. The selected photo stays on the device and does not become an attachment automatically.
+The frame preview uses a temporary browser object URL for the main image and each frame sample. The selected photo stays on the device. The frame quote includes the crop and preferred finish. Confirm the preview options in `src/components/sections/FramePreview.jsx` with the studio before advertising stock.
 
 ## Verification
 

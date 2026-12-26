@@ -19,8 +19,8 @@ export const services = [
   },
   {
     id: 'frames', title: 'Photo frames',
-    description: 'Frame a graduation portrait, a family photo or a favourite print. We can help you choose a size and crop.',
-    hint: 'Frame size, portrait or landscape, date needed',
+    description: 'Try your photo in different frames. We’ll confirm the size, available finishes and price when we quote.',
+    hint: 'Frame size, shape, preferred finish and date needed',
     alt: 'Wedding photo in a black frame with a white mount',
   },
   {
