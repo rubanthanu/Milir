@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { useServices } from '../services/ServiceProvider'
 import { ServiceCard } from '../services/ServiceCard'
@@ -11,6 +11,12 @@ export function Services() {
   const [expanded, setExpanded] = useState(false)
   const [position, setPosition] = useState({ start: true, end: false })
   const rail = useRef(null)
+  const firstServiceId = services[0]?.id
+
+  useLayoutEffect(() => {
+    // Scroll snapping otherwise keeps the old first card in view when local cards load.
+    rail.current.scrollTo({ left: 0, behavior: 'instant' })
+  }, [firstServiceId])
 
   useEffect(() => {
     const el = rail.current
