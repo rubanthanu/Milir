@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight, Monitor, Pencil, Plus, Trash2 } from 'lucide-react'
+import { ArrowUpRight, Pencil, Plus, Trash2 } from 'lucide-react'
 import { groupWork } from '../../lib/workCategories'
 import { useServices } from '../services/ServiceProvider'
 import { DeleteConfirmation } from '../ui/DeleteConfirmation'
@@ -43,9 +43,6 @@ export function WorkAdmin() {
           <Plus size={19}/> New project
         </button>
       </div>
-      <p className="local-notice"><Monitor size={18}/>
-        Local preview. Projects and photos stay in this browser. Changes won’t reach other devices.
-      </p>
       {problem ? (
         <p role="alert">{problem} <button className="text-action" onClick={() => { refresh(); services.refresh() }}>Try again</button></p>
       ) : !loaded ? <p role="status">Loading projects…</p> : <>

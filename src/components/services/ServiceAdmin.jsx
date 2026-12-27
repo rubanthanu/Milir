@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Monitor, Pencil, Plus, Text, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Text, Trash2 } from 'lucide-react'
 import { DeleteConfirmation } from '../ui/DeleteConfirmation'
 import { PreviewImage } from '../ui/PreviewImage'
 import { ServiceEditor } from './ServiceEditor'
@@ -36,9 +36,6 @@ export function ServiceAdmin() {
           <Plus size={19}/> New service
         </button>
       </div>
-      <p className="local-notice"><Monitor size={18}/>
-        Local preview. Services and photos stay in this browser. Changes won’t reach other devices.
-      </p>
       {error ? (
         <p role="alert">{error} <button className="text-action" onClick={refresh}>Try again</button></p>
       ) : !ready ? <p role="status">Loading services…</p> : <>

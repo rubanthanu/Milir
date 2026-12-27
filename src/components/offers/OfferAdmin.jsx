@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Archive, ArrowUpRight, Copy, Link2, Monitor, Plus, Star } from 'lucide-react'
+import { Archive, ArrowUpRight, Copy, Link2, Plus, Star } from 'lucide-react'
 import { formatDay, newOffer, offerCode, offerLink, offerState, priceLabel, todayInJaffna } from '../../lib/offers'
 import { OfferDialog } from './OfferDialog'
 import { OfferEditor } from './OfferEditor'
@@ -120,9 +120,6 @@ export function OfferAdmin() {
           <Plus size={19}/> New offer
         </button>
       </div>
-      <p className="local-notice"><Monitor size={18}/>
-        Local preview. Offers and uploads stay in this browser. Changes won’t reach other devices.
-      </p>
       {error ? (
         <p role="alert">{error} <button className="text-action" onClick={refresh}>Try again</button></p>
       ) : !today ? <p role="status">Loading offers…</p> : <>

@@ -1,6 +1,6 @@
 'use client'
 import {useState} from 'react'
-import {Monitor,Trash2} from 'lucide-react'
+import {Trash2} from 'lucide-react'
 import {useFeedback} from './FeedbackProvider'
 const states=['New','Reviewed','Resolved']
 export function FeedbackAdmin(){
@@ -13,7 +13,6 @@ export function FeedbackAdmin(){
  async function erase(item){if(!confirm('Delete this private feedback permanently?'))return;setBusy(item.id);try{await remove(item.id);setProblem('')}catch{setProblem('Could not delete this feedback. Try again.')}finally{setBusy('')}}
  return <main className="admin-wrap feedback-admin">
   <div className="admin-title"><h1>Feedback</h1><span className="feedback-count">{fresh} new</span></div>
-  <p className="local-notice"><Monitor size={18}/> Local preview. Feedback is visible only in this browser.</p>
   {error?<p role="alert">{error} <button className="text-action" onClick={refresh}>Try again</button></p>:!ready?<p role="status">Loading feedback…</p>:<>
    <div className="offer-toolbar"><p>{fresh} new · {items.length} total</p><select aria-label="Filter feedback" value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All feedback</option>{states.map(s=><option key={s}>{s}</option>)}</select></div>
    {problem&&<p role="alert">{problem}</p>}
