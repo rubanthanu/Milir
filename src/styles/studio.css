@@ -105,6 +105,30 @@ summary:hover, details[open] summary {color:var(--color-blue)}
 .contact-links { display:grid; grid-template-columns:auto auto; gap:26px 20px }
 .contact-links a { display:flex; align-items:center; width:fit-content; gap:.65em; font-size:clamp(17px,1.4vw,23px); letter-spacing:-.02em; font-weight:520 }
 .contact-links svg {width:1.1em;height:1.1em}
+.closing .feedback-invite { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:clamp(22px,3vw,38px); border:1px solid #ffffff36; border-radius:var(--radius); background:#ffffff0b }
+.feedback-invite h3 { font-size:clamp(21px,2vw,29px); font-weight:680; letter-spacing:-.035em }
+.feedback-invite p { margin-top:7px; color:#c3d0e0; line-height:1.55 }
+.feedback-open { width:fit-content; flex-shrink:0; background:#fff; color:var(--color-blue) }
+.feedback-open:hover { background:#e9f1ff; transform:translateY(-2px) }
+.feedback-form { display:grid; gap:17px; color:var(--color-ink); line-height:1.5 }
+.feedback-form > p:first-child { color:var(--color-muted); margin-top:-7px }
+.feedback-form label,.feedback-form legend { font-size:14px; font-weight:620 }
+.feedback-form small { color:var(--color-muted); font-weight:430 }
+.feedback-form :is(select,input:not([type=checkbox]),textarea) { display:block; width:100%; margin-top:6px; padding:11px 12px; border:1px solid #c8d1de; border-radius:10px; background:#f9fbff; color:var(--color-ink); font-size:16px }
+.feedback-form textarea { resize:vertical }
+.feedback-form :is(select,input,textarea):focus-visible { outline:2px solid var(--color-blue); outline-offset:2px }
+.feedback-form fieldset { min-width:0 }
+.feedback-form legend { margin-bottom:5px }
+.feedback-stars { display:flex; align-items:center; gap:5px }
+.feedback-stars button { min-width:38px; min-height:38px; color:#d28700; font-size:27px; line-height:1 }
+.feedback-stars button:hover { transform:scale(1.12) }
+.feedback-stars .feedback-clear { width:auto; margin-left:8px; color:var(--color-blue); font-size:13px }
+.feedback-form label.feedback-optin { display:flex; align-items:center; gap:9px; cursor:pointer }
+.feedback-form input[type=checkbox] { width:18px; height:18px; accent-color:var(--color-blue) }
+.feedback-form .feedback-private { margin-top:-11px; color:var(--color-muted); font-size:13px }
+.feedback-thanks { display:grid; justify-items:center; gap:18px; text-align:center; color:var(--color-ink) }
+.feedback-thanks > svg { color:#176049 }
+.feedback-thanks p { color:var(--color-muted) }
 .closing footer { border-top:1px solid #ffffff40; padding-block:35px }
 .closing footer small { color:#c3d0e0; font-size:15px }
 .quote-dialog {
@@ -178,6 +202,7 @@ summary:hover, details[open] summary {color:var(--color-blue)}
   .guide .instructions ol { grid-row:2 }
   .guide .btn {width:fit-content;margin:0}
   .studio-location {font-size:16px;margin-top:14px}
+  .closing .feedback-invite { align-items:flex-start; flex-direction:column; gap:17px }
   .closing footer {gap:18px; padding-block:26px; font-size:15px}
   .closing footer small {order:1;flex-basis:100%;font-size:14px}
 }
