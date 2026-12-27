@@ -2,41 +2,10 @@
 
 import { useState } from 'react'
 import { Monitor, Pencil, Plus, Text, Trash2 } from 'lucide-react'
-import { ServiceError } from '../../lib/services'
-import { OfferDialog } from '../offers/OfferDialog'
+import { DeleteConfirmation } from '../ui/DeleteConfirmation'
 import { PreviewImage } from '../ui/PreviewImage'
 import { ServiceEditor } from './ServiceEditor'
 import { useServices } from './ServiceProvider'
-
-function DeleteService({ service, onClose, onDelete }) {
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-
-  async function confirm() {
-    setBusy(true)
-    try {
-      await onDelete(service)
-    } catch (err) {
-      setError(err instanceof ServiceError ? err.message : 'Could not delete this service. Check your browser storage and try again.')
-      setBusy(false)
-    }
-  }
-
-  return (
-    <OfferDialog title="Delete service?" onClose={onClose} busy={busy}>
-      <p className="delete-note">
-        <strong>{service.title}</strong> will be removed from the website and quote form in this browser.
-        Existing offers will stay, but any that use this service’s photo will show the studio image instead.
-        This cannot be undone.
-      </p>
-      {error && <p role="alert">{error}</p>}
-      <div className="editor-actions">
-        <button type="button" className="text-action" onClick={onClose} disabled={busy}>Cancel</button>
-        <button type="button" className="btn delete-confirm" onClick={confirm} disabled={busy}>Delete service</button>
-      </div>
-    </OfferDialog>
-  )
-}
 
 export function ServiceAdmin() {
   const { services, editable, ready, error, refresh, save, remove } = useServices()
@@ -60,7 +29,7 @@ export function ServiceAdmin() {
   }
 
   return (
-    <main className="admin-wrap service-admin">
+    <main className="admin-wrap catalog-admin service-admin">
       <div className="admin-title">
         <h1>Services</h1>
         <button className="btn btn-blue" disabled={!ready || Boolean(error)} onClick={() => setEditing({})}>
@@ -107,7 +76,12 @@ export function ServiceAdmin() {
         <p className="offer-feedback">“Other project” stays available for custom quote requests.</p>
       </>}
       {editing && <ServiceEditor initial={editing} onSave={saveEditor} onClose={() => setEditing(null)}/>}
-      {deleting && <DeleteService service={deleting} onDelete={deleteItem} onClose={() => setDeleting(null)}/>}
+      {deleting && (
+        <DeleteConfirmation kind="service" item={deleting} onDelete={deleteItem} onClose={() => setDeleting(null)}>
+          will be removed from the website and quote form in this browser. Existing offers using its photo will show
+          the studio image. Related work will remain in “Other projects”.
+        </DeleteConfirmation>
+      )}
     </main>
   )
 }

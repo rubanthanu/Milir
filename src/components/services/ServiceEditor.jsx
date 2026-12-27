@@ -70,7 +70,7 @@ export function ServiceEditor({ initial, onSave, onClose }) {
             </select>
           </label>
           {card && <>
-            <div className="service-upload">
+            <div className="photo-upload">
               <input type="file" ref={picker} hidden accept="image/jpeg,image/png,image/webp"
                 aria-label="Choose a service photo" onChange={upload}/>
               <button type="button" className="text-action" onClick={() => picker.current.click()}>

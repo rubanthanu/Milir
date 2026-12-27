@@ -1,15 +1,4 @@
-.service-admin .admin-row {grid-template-columns:minmax(0,1fr) auto}
-.service-admin .row-actions {grid-column:auto; padding:0}
 .service-admin .link-icon {display:grid; place-items:center; flex-shrink:0; width:72px; aspect-ratio:1; border-radius:10px; color:#52637d; background:#f0f3f7}
-.service-admin .offer-feedback:empty {margin:0}
-.service-admin .delete-action {color:#a8251c}
-.service-admin .delete-action:hover {background:#fff3f2; border-color:#e4aaa5}
-.service-admin .delete-confirm {background:#b22620; color:white}
-.service-admin .delete-confirm:hover {background:#951e18}
-.delete-note {margin-bottom:24px; line-height:1.6; overflow-wrap:anywhere}
-.service-upload {display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px}
-.service-upload button {font-size:14px; min-height:36px; gap:7px}
-.service-upload small {width:100%}
 .service-proof {overflow-wrap:anywhere}
 .service-proof .service-image,.service-proof .service-title {max-width:340px}
 .service-proof .proof-label:not(:first-child) {margin-top:26px}
@@ -19,13 +8,6 @@
 @media(max-width:739px) {
   .service-admin .link-icon {width:60px}
 }
-@media(max-width:600px) {
-  .service-admin .admin-row {grid-template-columns:minmax(0,1fr); gap:12px}
-  .service-admin .row-actions {padding-left:72px}
-}
 @media(max-width:380px) {
   .service-admin .link-icon {width:46px}
-  .service-admin .row-actions {padding-left:55px}
-  .service-admin .admin-title h1 {font-size:30px}
-  .service-admin .admin-title .btn {padding-inline:11px; gap:4px}
 }

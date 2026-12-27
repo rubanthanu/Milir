@@ -37,6 +37,16 @@ Open [Manage services](http://localhost:3000/admin/services) and [Our services](
 - **Edit** keeps the same service ID for quotes and offers. **Delete** requires confirmation. Existing offers keep their own artwork or fall back to the studio image when the related service disappears. **Other project** remains available for custom quotes.
 - Changes are a local preview with no staff sign-in. IndexedDB stores edits and photos in this browser only. Clearing site data restores the original catalogue. Deploying the site does not publish local edits. Shared editing requires authenticated storage for services and images in addition to the planned offers setup.
 
+## Preview the work gallery
+
+Open [Our work in the admin panel](http://localhost:3000/admin/work) and [the gallery](http://localhost:3000/#work) in the same browser on the same host and port. The static export includes `dist/admin/work/index.html`.
+
+- Use **New project** for each design. Give it a name, choose a service and upload a JPG, PNG or WebP photo up to 5 MB. A caption and photo description are optional. Reuse the same category for as many projects as needed.
+- **View** opens the selected project in the gallery. **Edit** can replace its image or move it to another category. **Delete** asks for confirmation and removes only that project.
+- Visitors can filter projects by category, open the full photo and request a quote with the project name included. The gallery shows only categories with projects. The three starting designs can be edited or removed.
+- Add or rename categories in **Services**. Removing a service keeps the related projects under **Other projects**, where they use the general quote form. Edit those projects to assign another service.
+- Projects, photos and preview links use the same browser-local storage model as offers and services. A deployment includes the original samples. Changes made through the admin panel require shared storage and authenticated editing before they can be published to other visitors.
+
 ## Project structure
 
 - `src/app/` contains the root layout, page composition and global CSS.
@@ -44,8 +54,9 @@ Open [Manage services](http://localhost:3000/admin/services) and [Our services](
 - `src/components/sections/` contains a component for each page section.
 - `src/components/ui/` contains the logo, WhatsApp icon, quote buttons, form and shared quote state.
 - `src/components/services/` contains the live catalogue, admin and card preview.
+- `src/components/work/` contains the project editor, category controls and gallery data provider.
 - `src/data/` holds contact details, default services and gallery samples.
-- `src/lib/serviceStore.js` and `src/lib/offerStore.js` are the local preview storage adapters.
+- `src/lib/serviceStore.js`, `src/lib/workStore.js` and `src/lib/offerStore.js` are the local preview storage adapters.
 - `src/lib/quoteLinks.js` builds the WhatsApp and email drafts.
 - `src/styles/` and `src/fonts/` contain the studio stylesheet and local font declarations.
 
@@ -65,6 +76,6 @@ The frame preview uses a temporary browser object URL for the main image and eac
 
 ## Verification
 
-Run `npm test` to check the catalogue, image references and quote drafts with the Node.js test runner.
+Run `npm test` to check services, project storage rules, category changes, offers, image references and quote drafts with the Node.js test runner.
 
 The production build was checked in Chrome at 320, 390, 768, 1024 and 1440 pixels. The service menu, carousel, keyboard return, form validation, draft links, gallery and photo crop choices were checked locally without contacting the business.

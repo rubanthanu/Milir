@@ -1,3 +1,4 @@
+import '../styles/work.css'
 import { OfferProvider } from '../components/offers/OfferProvider'
 import { Offers } from '../components/sections/Offers'
 import { Header } from '../components/layout/Header'
@@ -5,6 +6,7 @@ import { Footer } from '../components/layout/Footer'
 import { Hero } from '../components/sections/Hero'
 import { Services } from '../components/sections/Services'
 import { Gallery } from '../components/sections/Gallery'
+import { WorkProvider } from '../components/work/WorkProvider'
 import { FramePreview } from '../components/sections/FramePreview'
 import { About } from '../components/sections/About'
 import { OrderGuide } from '../components/sections/OrderGuide'
@@ -23,7 +25,9 @@ export default function HomePage() {
             <Hero />
             <Offers />
             <Services />
-            <Gallery />
+            <WorkProvider>
+              <Gallery />
+            </WorkProvider>
             <FramePreview />
             <About />
             <OrderGuide />

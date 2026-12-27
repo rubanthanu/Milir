@@ -18,11 +18,11 @@ export function Offers() {
     if (!ready) return
     const code = new URLSearchParams(window.location.search).get('offer')
     if (code) setRequested(code.toUpperCase())
-    // Loading offers above the catalogue can move the admin's #services link off target.
-    const showServices = location.hash === '#services'
-    if (showServices || location.hash === '#offers' || (code && !location.hash)) {
+    // Offers load above both sections and can move the admin's preview links off target.
+    const anchor = location.hash.slice(1)
+    if (['services', 'work', 'offers'].includes(anchor) || (code && !anchor)) {
       const frame = requestAnimationFrame(() => {
-        const target = showServices ? document.getElementById('services') : section.current
+        const target = anchor ? document.getElementById(anchor) : section.current
         target?.scrollIntoView({ behavior: 'instant' })
       })
       return () => cancelAnimationFrame(frame)

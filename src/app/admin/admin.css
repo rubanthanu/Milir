@@ -105,3 +105,24 @@
   .editor-pair {grid-template-columns:1fr}
   .offer-form .btn {padding-inline:10px}
 }
+
+.catalog-admin .admin-row {grid-template-columns:minmax(0,1fr) auto}
+.catalog-admin .row-actions {grid-column:auto; padding:0}
+.catalog-admin .offer-feedback:empty {margin:0}
+.catalog-admin .delete-action {color:#a8251c}
+.catalog-admin .delete-action:hover {background:#fff3f2; border-color:#e4aaa5}
+.catalog-admin .delete-confirm {background:#b22620; color:white}
+.catalog-admin .delete-confirm:hover {background:#951e18}
+.delete-note {margin-bottom:24px; line-height:1.6; overflow-wrap:anywhere}
+.photo-upload {display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px}
+.photo-upload button {font-size:14px; min-height:36px; gap:7px}
+.photo-upload small {width:100%}
+@media(max-width:600px) {
+  .catalog-admin .admin-row {grid-template-columns:minmax(0,1fr); gap:12px}
+  .catalog-admin .row-actions {padding-left:72px}
+}
+@media(max-width:380px) {
+  .catalog-admin .row-actions {padding-left:55px}
+  .catalog-admin .admin-title h1 {font-size:30px}
+  .catalog-admin .admin-title .btn {padding-inline:11px; gap:4px}
+}
