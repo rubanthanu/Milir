@@ -16,7 +16,17 @@ npm run dev
 - For a Next.js server, run `npm run build` followed by `npm start`. Use `npm run preview` to run the same production build on port 4173.
 - For static hosting, run `npm run build:static` and upload the contents of `dist/` to the root of the site. Run `npm run build` again before switching back to the Next.js server.
 
-The only page is `/` in `src/app/page.jsx`. Its sections keep the original fragment links, including `#services`, `#work`, `#preview`, `#about` and `#contact`. The layout loads the two global stylesheets. No environment variables are required.
+The public homepage is `/` in `src/app/page.jsx`. Its sections keep the original fragment links, including `#services`, `#work`, `#preview`, `#about` and `#contact`. The layout loads the two global stylesheets. No environment variables are required.
+
+## Preview the offers panel
+
+Run `npm run dev`, then open [Manage offers](http://localhost:3000/admin/offers) and the [homepage](http://localhost:3000/#offers) in the same browser using the same host and port. The static export includes `dist/admin/offers/index.html`.
+
+- The local preview has no staff login. It stores offers and poster files in IndexedDB for this browser profile and origin. Clearing site data deletes them. Other devices and browsers have independent data. Preview links identify an offer in the local store. Do not distribute them as public campaigns.
+- A new database on localhost or the loopback address includes labelled examples. Other hosts start empty. Use **New offer** to upload a JPEG, PNG or WebP poster up to 5 MB, or choose a related service for its default image. Set the optional price in whole rupees.
+- Use **Details** to preview, duplicate, archive or copy a link. Restore an archived offer to drafts via the Archived filter. Editing a sample preserves its label. Duplicate it to start a new offer.
+- Publishing and scheduling use inclusive Sri Lanka dates. The homepage shows the featured live offer first. With no active offers the section and menu link disappear. A WhatsApp button opens a real draft addressed to the studio. Customers review and send it themselves.
+- For shared publishing, follow [the Supabase guide](docs/supabase.md) later. Replace the adapter in `src/lib/offerStore.js`, connect the customer page to live offers only, and enforce authenticated staff access for the admin page and uploads before launch. Keep the existing browser data until any offers you want to keep have been migrated.
 
 ## Project structure
 

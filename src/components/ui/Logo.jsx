@@ -1,6 +1,6 @@
-export function Logo({ light = false }) {
+export function Logo({ light = false, href = '#home' }) {
   return (
-    <a href="#home" className="brand flex shrink-0 items-center justify-between" aria-label="Milir Design home">
+    <a href={href} className="brand flex shrink-0 items-center justify-between" aria-label="Milir Design home">
       <img src="/milir.svg" alt="" width="56" height="56" />
       <svg viewBox="0 0 146 48" overflow="visible" fill={light ? 'white' : 'currentColor'} aria-hidden="true">
         <path d="M0 3h10l11 12L32 3h10v27H32V16L21 28 10 16v14H0zM48 3h10v27H48zM64 3h10v19h23v8H64zM101 11h9v19h-9z" />

@@ -1,5 +1,6 @@
 import './globals.css'
 import '../styles/studio.css'
+import '../styles/offers.css'
 
 export const metadata = {
   title: 'Milir Design — Printing, Graphic Design & Custom Gifts in Jaffna',

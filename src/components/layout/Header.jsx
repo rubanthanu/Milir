@@ -4,18 +4,23 @@ import { useEffect, useRef, useState } from 'react'
 import { preload } from 'react-dom'
 import { ArrowDown, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 import { services } from '../../data/catalog'
+import { useOffers } from '../offers/OfferProvider'
 import { Logo } from '../ui/Logo'
 import { useQuote } from '../ui/QuoteProvider'
 
-const links = [
-  ['home', 'Home'], ['services', 'Services'], ['work', 'Our work'],
+const navigation = [
+  ['home', 'Home'], ['services', 'Services'], ['offers', 'Offers'], ['work', 'Our work'],
   ['about', 'About us'], ['contact', 'Contact'],
 ]
+
+const regularLinks = navigation.filter(([id]) => id !== 'offers')
 
 export function Header() {
   preload('/fonts/public-sans.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' })
 
   const openQuote = useQuote()
+  const { active: liveOffers } = useOffers()
+  const links = liveOffers.length ? navigation : regularLinks
   const [mobileOpen, setMobileOpen] = useState(false)
   const [productsOpen, setProductsOpen] = useState(false)
   const [active, setActive] = useState('home')
@@ -52,7 +57,7 @@ export function Header() {
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('focusin', outside)
     }
-  }, [])
+  }, [links])
 
   function escape(event) {
     if (event.key !== 'Escape') return
@@ -69,7 +74,7 @@ export function Header() {
     <header className="site-header sticky top-0 z-30 bg-white" ref={header} onKeyDown={escape}>
       <div className="wrap header-layout flex h-full items-center justify-between">
         <div onClick={close}><Logo /></div>
-        <nav aria-label="Main navigation" id="navigation" className={'main-nav ' + (mobileOpen ? 'is-open' : '')}>
+        <nav aria-label="Main navigation" id="navigation" className={'main-nav ' + (liveOffers.length ? 'with-offers ' : '') + (mobileOpen ? 'is-open' : '')}>
           {links.map(([id, title]) => id === 'services' ? (
             <div className="relative" key={id}>
               <button ref={serviceTrigger} aria-expanded={productsOpen} aria-controls="service-menu"
