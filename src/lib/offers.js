@@ -1,4 +1,3 @@
-import { services } from '../data/catalog.js'
 import { whatsapp } from './quoteLinks.js'
 
 const localDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Colombo' })
@@ -35,11 +34,6 @@ export function offerMessage(offer) {
 }
 
 export const offerWhatsApp = offer => whatsapp(offerMessage(offer))
-
-export function serviceImage(serviceId) {
-  const product = services.find(service => service.id === serviceId)
-  return '/images/' + (product?.id || 'milir-prints-small') + '.webp'
-}
 
 export function newOffer(today, copy) {
   return {

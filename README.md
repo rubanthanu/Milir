@@ -16,7 +16,7 @@ npm run dev
 - For a Next.js server, run `npm run build` followed by `npm start`. Use `npm run preview` to run the same production build on port 4173.
 - For static hosting, run `npm run build:static` and upload the contents of `dist/` to the root of the site. Run `npm run build` again before switching back to the Next.js server.
 
-The public homepage is `/` in `src/app/page.jsx`. Its sections keep the original fragment links, including `#services`, `#work`, `#preview`, `#about` and `#contact`. The layout loads the two global stylesheets. No environment variables are required.
+The public homepage is `/` in `src/app/page.jsx`. Its sections keep the original fragment links, including `#services`, `#work`, `#preview`, `#about` and `#contact`. The layout loads the shared stylesheets. No environment variables are required.
 
 ## Preview the offers panel
 
@@ -28,13 +28,24 @@ Run `npm run dev`, then open [Manage offers](http://localhost:3000/admin/offers)
 - Publishing and scheduling use inclusive Sri Lanka dates. The homepage shows the featured live offer first. With no active offers the section and menu link disappear. A WhatsApp button opens a real draft addressed to the studio. Customers review and send it themselves.
 - For shared publishing, follow [the Supabase guide](docs/supabase.md) later. Replace the adapter in `src/lib/offerStore.js`, connect the customer page to live offers only, and enforce authenticated staff access for the admin page and uploads before launch. Keep the existing browser data until any offers you want to keep have been migrated.
 
+## Preview the services panel
+
+Open [Manage services](http://localhost:3000/admin/services) and [Our services](http://localhost:3000/#services) using the same browser, host and port. The static export also includes `dist/admin/services/index.html`.
+
+- Use **New service** to add a photo card or a text link. New cards appear first in the carousel and services menu. Text links appear below the expanded grid. Both types appear in the quote form and the offer editor.
+- Upload a JPG, PNG or WebP up to 5 MB or keep the default photo. The editor previews the service name, image and optional quote description. The optional hint appears in the project details field.
+- **Edit** keeps the same service ID for quotes and offers. **Delete** requires confirmation. Existing offers keep their own artwork or fall back to the studio image when the related service disappears. **Other project** remains available for custom quotes.
+- Changes are a local preview with no staff sign-in. IndexedDB stores edits and photos in this browser only. Clearing site data restores the original catalogue. Deploying the site does not publish local edits. Shared editing requires authenticated storage for services and images in addition to the planned offers setup.
+
 ## Project structure
 
 - `src/app/` contains the root layout, page composition and global CSS.
 - `src/components/layout/` contains the header and footer.
 - `src/components/sections/` contains a component for each page section.
 - `src/components/ui/` contains the logo, WhatsApp icon, quote buttons, form and shared quote state.
-- `src/data/` holds contact details, services and gallery samples.
+- `src/components/services/` contains the live catalogue, admin and card preview.
+- `src/data/` holds contact details, default services and gallery samples.
+- `src/lib/serviceStore.js` and `src/lib/offerStore.js` are the local preview storage adapters.
 - `src/lib/quoteLinks.js` builds the WhatsApp and email drafts.
 - `src/styles/` and `src/fonts/` contain the studio stylesheet and local font declarations.
 

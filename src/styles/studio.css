@@ -16,7 +16,7 @@
 .sample-row svg { margin-left:auto; opacity:0; transition:transform .2s, opacity .2s; flex-shrink:0; transform:translateX(-8px) }
 .sample-row[aria-pressed=true] svg, .sample-row:hover svg { opacity:1; transform:none }
 .sample-row:is(:hover,[aria-pressed=true]) { color:#fff }
-.sample-row small { display:block; font-size:15px; letter-spacing:0; font-weight:430; color:#cddbf0 }
+.sample-row small { display:block; overflow-wrap:anywhere; font-size:15px; letter-spacing:0; font-weight:430; color:#cddbf0 }
 .sample-row img { width:clamp(50px,4.5vw,70px); aspect-ratio:1; object-fit:cover; object-position:center; border-radius:10px }
 .two-column { display:grid; grid-template-columns:1fr 1.16fr; align-items:center; gap:min(7vw,96px); padding-block:var(--section) }
 .frame-section { border-bottom:1px solid #dce4ee }

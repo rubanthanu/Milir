@@ -1,29 +1,16 @@
 import { useRef, useState } from 'react'
 import { ImagePlus, X } from 'lucide-react'
-import { allServices } from '../../data/catalog'
+import { useServices } from '../services/ServiceProvider'
+import { checkFile } from '../../lib/checkFile'
 import { todayInJaffna } from '../../lib/offers'
 import { OfferDialog } from './OfferDialog'
 import { OfferImage } from './OfferTicket'
 import { OfferProof } from './OfferProof'
 
-async function checkFile(file) {
-  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
-    throw new Error('Choose a JPG, PNG or WebP file up to 5 MB.')
-  }
-  const url = URL.createObjectURL(file)
-  try {
-    const img = new Image()
-    img.src = url
-    await img.decode()
-  } catch {
-    throw new Error('Could not open this image. Try a different photo.')
-  } finally {
-    URL.revokeObjectURL(url)
-  }
-}
-
 export function OfferEditor({ initial, onSave, onClose }) {
+  const { allServices, ready } = useServices()
   const [offer, setOffer] = useState(initial)
+  const related = allServices.find(item => item.id === offer.service_id)
   const [featured, setFeatured] = useState(Boolean(initial.featured_at))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -65,7 +52,8 @@ export function OfferEditor({ initial, onSave, onClose }) {
     setBusy(true)
     try {
       await onSave({
-        ...offer, title: offer.title.trim(), description: offer.description.trim(),
+        ...offer, service_id: ready ? related?.id || '' : offer.service_id,
+        title: offer.title.trim(), description: offer.description.trim(),
         price_lkr: offer.price_lkr ? Number(offer.price_lkr) : null,
         status: draft ? 'draft' : 'published',
         featured_at: !draft && featured ? initial.featured_at || new Date().toISOString() : null,
@@ -98,7 +86,7 @@ export function OfferEditor({ initial, onSave, onClose }) {
                 placeholder="Ask for price" onChange={e => change({ price_lkr: e.target.value })}/>
             </label>
             <label>Related service
-              <select value={offer.service_id} onChange={e => change({ service_id: e.target.value })}>
+              <select value={related?.id || ''} onChange={e => change({ service_id: e.target.value })}>
                 <option value="">General offer</option>
                 {allServices.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}
               </select>

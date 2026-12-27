@@ -3,6 +3,14 @@
 .offer-admin header {border-bottom:1px solid #dde4ee}
 .offer-admin header .admin-wrap,.admin-title,.offer-toolbar,.editor-actions {display:flex; align-items:center; justify-content:space-between; gap:14px}
 .offer-admin header .admin-wrap {min-height:var(--header)}
+.offer-admin header nav {display:flex; align-self:stretch; gap:26px; font-size:16px; font-weight:600}
+.offer-admin header nav a {display:flex; align-items:center; min-height:46px; padding:3px 4px 0; border-bottom:3px solid transparent}
+.offer-admin header nav a:hover,.offer-admin header nav [aria-current] {color:var(--color-blue)}
+.offer-admin header nav [aria-current] {border-color:currentColor}
+@media(max-width:739px) {
+  .offer-admin header .admin-wrap {flex-wrap:wrap; padding-top:12px; row-gap:4px}
+  .offer-admin header nav {order:1; width:100%; gap:22px; font-size:15px}
+}
 .offer-admin main {padding-block:clamp(32px,4.8vw,74px)}
 .admin-title h1 {font-weight:740; letter-spacing:-.05em; font-size:clamp(36px,4vw,55px); line-height:1.12}
 .offer-admin .btn {min-height:47px; font-size:15px; padding-inline:20px; gap:9px}

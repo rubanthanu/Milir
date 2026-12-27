@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { preload } from 'react-dom'
 import { ArrowDown, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
-import { services } from '../../data/catalog'
+import { useServices } from '../services/ServiceProvider'
+import { PreviewImage } from '../ui/PreviewImage'
 import { useOffers } from '../offers/OfferProvider'
 import { Logo } from '../ui/Logo'
 import { useQuote } from '../ui/QuoteProvider'
@@ -18,6 +19,7 @@ const regularLinks = navigation.filter(([id]) => id !== 'offers')
 export function Header() {
   preload('/fonts/public-sans.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' })
 
+  const { services } = useServices()
   const openQuote = useQuote()
   const { active: liveOffers } = useOffers()
   const links = liveOffers.length ? navigation : regularLinks
@@ -90,7 +92,7 @@ export function Header() {
                     close()
                     openQuote(item.id)
                   }}>
-                    <img src={'/images/' + item.id + '.webp'} alt="" width="38" height="38" loading="lazy" />
+                    <PreviewImage source={item.image} width="38" height="38" loading="lazy" />
                     {item.title}
                   </button>
                 ))}

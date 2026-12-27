@@ -1,23 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useServices } from '../services/ServiceProvider'
+import { PreviewImage } from '../ui/PreviewImage'
+import { studioImage } from '../../lib/services'
 import { Expand, Tag } from 'lucide-react'
-import { formatDay, offerState, offerWhatsApp, priceLabel, serviceImage, todayInJaffna } from '../../lib/offers'
+import { formatDay, offerState, offerWhatsApp, priceLabel, todayInJaffna } from '../../lib/offers'
 import { WhatsApp } from '../ui/WhatsApp'
 import { OfferDialog } from './OfferDialog'
 
 export function OfferImage({ offer, alt = '' }) {
-  const [preview, setPreview] = useState(null)
+  const { allServices } = useServices()
+  const service = allServices.find(item => item.id === offer.service_id)
   const { artwork } = offer
-
-  useEffect(() => {
-    if (!(artwork instanceof Blob)) return
-    const url = URL.createObjectURL(artwork)
-    setPreview({ artwork, url })
-    return () => URL.revokeObjectURL(url)
-  }, [artwork])
-
-  const fallback = serviceImage(offer.service_id)
-  const src = typeof artwork === 'string' ? artwork : preview?.artwork === artwork && preview?.url
-  return <img src={src || fallback} alt={alt} className={artwork && typeof artwork !== 'string' ? 'poster' : ''}/>
+  return <PreviewImage source={artwork || service?.image || studioImage} alt={alt}
+    className={artwork && typeof artwork !== 'string' ? 'poster' : ''}/>
 }
 
 export function OfferTicket({ offer, onExpire, preview = false }) {
