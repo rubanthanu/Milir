@@ -1,7 +1,6 @@
-import { ArrowDown, Plus } from 'lucide-react'
-import { services } from '../../data/catalog'
+import { ArrowDown } from 'lucide-react'
 import { whatsapp } from '../../lib/quoteLinks'
-import { QuoteButton } from '../ui/QuoteButton'
+import { ServiceHotspot } from '../ui/QuoteButton'
 import { WhatsApp } from '../ui/WhatsApp'
 
 const points = [
@@ -29,16 +28,7 @@ export function Hero() {
             <img src="/images/milir-prints.webp" fetchPriority="high" width="1536" height="1024"
               alt="A framed Jaffna travel print, an Island Club T-shirt, a citrus mug and orange business cards."/>
           </picture>
-          {points.map(([id, x, y]) => {
-            const title = services.find(service => service.id === id).title
-            return (
-              <QuoteButton className="hotspot group" key={id} style={{left:x+'%',top:y+'%'}}
-                aria-label={'Get a quote for ' + title} serviceId={id}>
-                <span className="hotspot-circle"><Plus size={19} strokeWidth={2.4}/></span>
-                <span className="hotspot-label" aria-hidden="true">{title}</span>
-              </QuoteButton>
-            )
-          })}
+          {points.map(([id, x, y]) => <ServiceHotspot key={id} id={id} x={x} y={y} />)}
         </div>
       </div>
     </section>

@@ -1,0 +1,22 @@
+.work-admin .offer-toolbar select {max-width:55%; text-overflow:ellipsis}
+.work-admin .offer-summary small {overflow-wrap:anywhere}
+.work-admin .row-actions a {display:inline-flex; align-items:center; gap:4px; padding:8px 10px; color:var(--color-blue); font-size:14px; font-weight:600}
+.work-admin .row-actions a:hover {text-decoration:underline; text-underline-offset:4px}
+.work-proof figure {background:var(--color-ink); color:#cddbf0; padding:18px; border-radius:18px}
+.work-proof figure img,.work-proof figure button {display:block; width:100%; aspect-ratio:764/508; object-fit:cover; border-radius:12px}
+.work-proof figure button {display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; background:#ffffff0a; border:1px dashed #8195b1; font-size:15px}
+.work-proof figure button:hover {background:#ffffff15}
+.work-proof figcaption {margin-top:12px; font-size:15px; overflow-wrap:anywhere}
+@media(max-width:739px) {
+  .work-admin .row-actions a {padding-inline:6px; font-size:13px}
+}
+@media(max-width:480px) {
+  .work-admin .row-actions {padding-left:0}
+  .work-admin .offer-toolbar {align-items:flex-start; flex-direction:column; gap:10px}
+  .work-admin .offer-toolbar select {max-width:100%; width:100%}
+}
+@media(max-width:360px) {
+  .work-admin .admin-title {gap:6px}
+  .work-admin .admin-title h1 {font-size:28px}
+  .work-admin .admin-title .btn {padding-inline:9px}
+}

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Mail, Phone, X } from 'lucide-react'
-import { allServices } from '../../data/catalog'
+import { useServices } from '../services/ServiceProvider'
+import { PreviewImage } from './PreviewImage'
 import { international, phone } from '../../data/contact'
 import { quoteLinks } from '../../lib/quoteLinks'
 import { WhatsApp } from './WhatsApp'
 
 export function QuoteDialog({ request, onClose }) {
+  const { allServices } = useServices()
   const dialog = useRef(null)
   const [id, setId] = useState(request.id)
   const [notes, setNotes] = useState(request.details)
@@ -25,6 +27,7 @@ export function QuoteDialog({ request, onClose }) {
 
   function submit(e) {
     e.preventDefault()
+    if (!item) return
     const links = quoteLinks(item.title, quantity, notes)
 
     if (e.nativeEvent.submitter?.value === 'email') {
@@ -51,7 +54,7 @@ export function QuoteDialog({ request, onClose }) {
           <div className="quote-inputs">
             <label>Service
               <span className="relative block">
-                <select value={id} required onChange={e => setId(e.target.value)}>
+                <select value={item?.id || ''} required onChange={e => setId(e.target.value)}>
                   <option value="" disabled>Select a service</option>
                   {allServices.map(s => <option value={s.id} key={s.id}>{s.title}</option>)}
                 </select>
@@ -62,11 +65,12 @@ export function QuoteDialog({ request, onClose }) {
               <input type="number" min="1" step="1" inputMode="numeric" required value={quantity} onChange={e => setQuantity(e.target.value)} />
             </label>
           </div>
-          {item?.description && (
+          {id && !item && <p className="quote-note" role="alert">This service is no longer listed. Choose another service.</p>}
+          {item && (item.description || item.id === 'frames') && (
             <div className="service-info" aria-live="polite">
-              <img src={'/images/' + item.id + '.webp'} width="92" height="92" alt={item.alt}/>
+              {item.image && <PreviewImage source={item.image} width="92" height="92" alt={item.alt || item.title}/>}
               <div>
-                <p>{item.description}</p>
+                {item.description && <p>{item.description}</p>}
                 {item.id === 'frames' &&
                   <a href="#preview" onClick={() => dialog.current.close()} className="inline-block mt-1.5 text-blue font-semibold underline underline-offset-3">
                     Try a frame preview

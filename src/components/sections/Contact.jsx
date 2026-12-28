@@ -2,6 +2,8 @@ import { ArrowUpRight, Instagram, Mail, MapPin, Phone } from 'lucide-react'
 import { email, googleMaps, googleMapsEmbed, instagram, international, phone } from '../../data/contact'
 import { whatsapp } from '../../lib/quoteLinks'
 import { WhatsApp } from '../ui/WhatsApp'
+import { Feedback } from '../feedback/Feedback'
+import { FeedbackProvider } from '../feedback/FeedbackProvider'
 
 export function Contact() {
   return (
@@ -20,6 +22,7 @@ export function Contact() {
         <a href={whatsapp('Hi Milir Design! I’d like to discuss a print project.')} target="_blank" rel="noopener noreferrer"><WhatsApp/>WhatsApp us <ArrowUpRight size={18}/></a>
         <a href={instagram} target="_blank" rel="noopener noreferrer"><Instagram/>@milirdesign <ArrowUpRight size={18}/></a>
       </div>
+      <FeedbackProvider><Feedback /></FeedbackProvider>
       <iframe
         className="studio-map"
         title="Milir Designs in Thirunelvely, Jaffna on Google Maps"

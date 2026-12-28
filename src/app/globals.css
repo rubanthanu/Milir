@@ -61,7 +61,9 @@ footer .brand img { box-shadow:0 0 0 1px #ffffff80 }
   max-height: calc(100dvh - var(--header) - 18px); overflow-y: auto; border-radius:16px
 }
 .submenu button, .submenu a { width:100%; display:flex; align-items:center; font-size:15px; padding:7px 12px; gap:14px; border-radius:10px }
-.submenu img { border-radius:7px }
+.submenu img { border-radius:7px; aspect-ratio:1; object-fit:cover; flex-shrink:0 }
+.submenu button, .service-title, .more-services button, .service-info { overflow-wrap:anywhere }
+.service-title svg, .more-services svg { flex-shrink:0 }
 .submenu a { padding-block:12px }
 .submenu :is(button,a):hover { background-color:#f1f6ff }
 .hero {
@@ -93,6 +95,7 @@ footer .brand img { box-shadow:0 0 0 1px #ffffff80 }
 .hotspot-label {
   position:absolute; color:white; background:var(--color-ink); padding:.45rem .85rem; bottom:115%;
   border-radius:8px; font-weight:550; white-space:nowrap; font-size:14px; opacity:0;
+  max-width:min(33vw,212px); overflow:hidden; text-overflow:ellipsis;
   pointer-events:none; transform:translateY(5px); transition: opacity .2s, transform .2s
 }
 .hotspot:is(:hover,:focus-visible) .hotspot-label { opacity:1; transform:none }
@@ -109,12 +112,13 @@ h2 { font-size: clamp(38px,3.5vw,56px); font-weight:720; line-height:1.08; lette
   overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none;
 }
 .services-rail::-webkit-scrollbar { display:none }
-.service-tile { scroll-snap-align:start; align-self:start }
+.service-tile { min-width:0; scroll-snap-align:start; align-self:start }
 .service-tile:focus-visible { outline-offset: -3px; border-radius:var(--radius) }
 .service-image { border-radius:var(--radius); background:#eef2f7 }
 .service-image img { object-position:center; aspect-ratio:1.15 }
 .service-title { font-size:clamp(18px,1.6vw,26px); font-weight:650; letter-spacing:-.04em; padding-top:16px; transition:color .2s }
 .more-services { margin-top:36px }
+.services-rail:empty + .more-services { margin-top:0 }
 .more-services button { border-block:1px solid #d7dce4; padding:18px 0; text-align:left; font-size:18px; letter-spacing:-.025em; font-weight:600 }
 
 @media(max-width:1150px) {

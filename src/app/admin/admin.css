@@ -1,0 +1,149 @@
+.offer-admin {min-height:100dvh}
+.admin-wrap {width:min(88%,1060px); margin-inline:auto}
+.offer-admin header {border-bottom:1px solid #dde4ee}
+.offer-admin header .admin-wrap,.admin-title,.offer-toolbar,.editor-actions {display:flex; align-items:center; justify-content:space-between; gap:14px}
+.offer-admin header .admin-wrap {min-height:var(--header)}
+.offer-admin header nav {display:flex; align-self:stretch; gap:26px; font-size:16px; font-weight:600}
+.offer-admin header nav a {display:flex; align-items:center; min-height:46px; padding:3px 4px 0; border-bottom:3px solid transparent}
+.offer-admin header nav a:hover,.offer-admin header nav [aria-current] {color:var(--color-blue)}
+.offer-admin header nav [aria-current] {border-color:currentColor}
+.feedback-nav-count { margin-left:5px; color:#174fee; font-size:.88em }
+@media(max-width:739px) {
+  .offer-admin header .admin-wrap {flex-wrap:wrap; padding-top:12px; row-gap:4px}
+  .offer-admin header nav {order:1; width:100%; gap:clamp(10px,4vw,22px); font-size:clamp(13px,3.8vw,15px)}
+}
+.offer-admin main {padding-block:clamp(32px,4.8vw,74px)}
+.admin-title h1 {font-weight:740; letter-spacing:-.05em; font-size:clamp(36px,4vw,55px); line-height:1.12}
+.offer-admin .btn {min-height:47px; font-size:15px; padding-inline:20px; gap:9px}
+.offer-admin button:disabled {opacity:.52; cursor:wait}
+.local-notice,.offer-toolbar,.offer-feedback,.empty-state,.copy-feedback {font-size:15px; color:#465874; line-height:1.55}
+.local-notice {display:flex; align-items:flex-start; gap:9px; margin:16px 0 30px}
+.local-notice svg {flex-shrink:0; margin-top:2px}
+.offer-toolbar {border-bottom:1px solid #d3deea; padding-bottom:14px}
+.offer-toolbar select {color:var(--color-ink); border:1px solid #bdccdf; border-radius:10px; min-height:42px; padding:8px 12px; background:white; cursor:pointer; font-weight:570}
+.admin-row {display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:20px; padding:20px 0; border-bottom:1px solid #d3deea}
+.offer-summary {display:flex; align-items:center; gap:20px; text-align:left}
+.offer-summary img,.editor-upload img {width:72px; height:72px; border-radius:10px; object-fit:cover; flex-shrink:0; background:#f0f3f7}
+.offer-summary img.poster,.editor-upload img.poster {object-fit:contain}
+.offer-summary strong {display:block; font-size:19px; line-height:1.27; font-weight:660; letter-spacing:-.025em; overflow-wrap:anywhere}
+.offer-summary:hover strong {color:var(--color-blue)}
+.offer-summary small {display:block; font-size:14px; margin-top:4px; color:#52637d}
+.offer-state {font-size:13px; background:#edf2f8; color:#495875; border-radius:6px; padding:5px 10px; font-weight:650; text-transform:capitalize}
+.offer-state.live {background:#dff5e9; color:#176049}
+.offer-state.scheduled {background:#e9f0ff; color:#164fb7}
+.offer-state.paused {background:#fff2de; color:#894a0d}
+.row-actions,.detail-actions {display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.row-actions button {display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; padding:8px 14px; border:1px solid #c1cfe1; border-radius:100px; font-size:14px; font-weight:560}
+.row-actions .pin {border-color:transparent; border-radius:8px; padding-inline:10px}
+.row-actions .pin[aria-pressed=true] {background:#e9f0ff; color:#164fb7}
+.row-actions button:hover {background:#eef4ff; border-color:#a9c3fe}
+.detail-actions {gap:12px 22px; margin-top:22px; font-size:15px}
+.empty-state {padding:46px 0; text-align:center}
+.copy-feedback,.offer-feedback {margin-top:14px; overflow-wrap:anywhere}
+.offer-admin [role=alert] {color:#a8251c; font-size:15px; margin:14px 0}
+.offer-dialog.wide {width:min(990px,calc(100% - 26px))}
+.offer-form {display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:20px 32px}
+.offer-form fieldset {display:grid; min-width:0; gap:14px; align-content:start}
+.offer-form label {display:block; font-size:14px; font-weight:600; min-width:0}
+.offer-form small,.editor-upload p {font-size:13px; color:var(--color-muted); font-weight:430}
+.offer-form fieldset>small {margin-top:-7px}
+.offer-form :is(input:not([type=checkbox],[type=file]),select,textarea) {
+  display:block; border-radius:9px; border:1px solid #bacedf; padding:10px; font-weight:430;
+  width:100%; min-width:0; max-width:100%; margin-top:5px; font-size:16px; background:white
+}
+.offer-form textarea {resize:vertical}
+.offer-admin :is(input,select,textarea):focus-visible {outline:2px solid var(--color-blue); outline-offset:2px}
+.editor-pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.editor-pair select {min-height:46px}
+.editor-upload {display:flex; align-items:center; gap:12px; font-size:15px}
+.editor-upload img {width:62px; height:62px}
+.editor-upload .circle-btn {width:36px; height:36px; flex-shrink:0; margin-left:auto}
+.editor-upload .circle-btn svg {width:18px; height:18px}
+.editor-upload .text-action {min-height:28px; gap:7px}
+.offer-form label.editor-feature {display:flex; gap:9px; align-items:center; cursor:pointer}
+.editor-feature input {width:17px; height:17px; accent-color:var(--color-blue); flex-shrink:0}
+.editor-bottom {grid-column:1/-1; border-top:1px solid #d3deea; padding-top:18px}
+.editor-actions {font-size:15px; justify-content:flex-end; gap:24px}
+.offer-proof {min-width:0}
+.offer-proof .proof-label {font-size:15px; font-weight:640; display:flex; align-items:center; gap:6px; margin-bottom:11px}
+.offer-proof .offer-ticket + .proof-label {margin-top:23px}
+.proof-draft {border-radius:14px; padding:18px; background:#edf5ff; line-height:1.55; overflow-wrap:anywhere; font-size:15px}
+.feedback-admin .feedback-count { padding:7px 12px; border-radius:999px; background:#e9f0ff; color:#164fb7; font-size:14px; font-weight:650 }
+.feedback-row { padding:21px 0; border-bottom:1px solid #d3deea }
+.feedback-meta { display:flex; align-items:center; flex-wrap:wrap; gap:9px 16px }
+.feedback-meta strong { font-size:17px; font-weight:650 }
+.feedback-meta time { margin-left:auto; color:#52637d; font-size:13px }
+.feedback-status { padding:4px 9px; border-radius:999px; background:#e9f0ff; color:#164fb7; font-size:12px; font-weight:650 }
+.feedback-status.reviewed { background:#fff2de; color:#894a0d }
+.feedback-status.resolved { background:#dff5e9; color:#176049 }
+.feedback-rating { color:#d28700; white-space:nowrap }
+.feedback-rating small { color:#52637d; font-size:12px }
+.feedback-row > p { margin-top:12px; line-height:1.6; overflow-wrap:anywhere; white-space:pre-wrap }
+.feedback-row .feedback-reply { color:#52637d; font-size:13px }
+.feedback-actions { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:15px }
+.feedback-actions label { display:flex; align-items:center; gap:9px; color:#465874; font-size:14px; font-weight:560 }
+.feedback-actions select { min-height:39px; padding:7px 10px; border:1px solid #bdccdf; border-radius:9px; background:white }
+.feedback-delete { display:inline-flex; align-items:center; gap:6px; min-height:39px; padding:7px 12px; border:1px solid #e1b8b5; border-radius:999px; color:#a8251c; font-size:14px }
+.feedback-delete:hover:not(:disabled) { background:#fff3f2 }
+@media(max-width:980px) {
+  .admin-row {grid-template-columns:minmax(0,1fr) auto; gap:14px}
+  .row-actions {grid-column:1/-1; padding-left:92px}
+  .offer-form {gap:20px}
+}
+@media(max-width:800px) {
+  .offer-dialog.wide {width:min(540px,calc(100% - 26px))}
+  .offer-form {grid-template-columns:1fr}
+  .editor-actions {justify-content:space-between; gap:8px}
+}
+@media(max-width:739px) {
+  .admin-wrap {width:89%}
+  .offer-admin header .text-action {font-size:14px; gap:5px}
+  .offer-admin .btn {font-size:14px; padding-inline:14px; min-height:44px}
+  .admin-title h1 {font-size:34px}
+  .local-notice {font-size:14px; margin-bottom:24px}
+  .offer-toolbar {font-size:14px; gap:6px}
+  .offer-toolbar span {display:none}
+  .offer-toolbar select {padding:7px}
+  .feedback-meta { gap:8px 11px }
+  .feedback-meta time { width:100%; margin-left:0 }
+  .feedback-actions { gap:9px }
+  .offer-summary {gap:12px}
+  .offer-summary img {width:60px; height:60px}
+  .offer-summary strong {font-size:17px}
+  .offer-summary small {font-size:13px}
+  .row-actions {padding:0; gap:7px}
+  .row-actions button {padding:8px 11px; font-size:13px; min-height:42px}
+  .detail-actions {gap:0 20px}
+  .offer-form input[type=date] {padding-inline:5px; min-height:44px; font-size:14px}
+}
+@media(max-width:380px) {
+  .offer-summary {gap:9px}
+  .offer-summary img {height:46px; width:46px}
+  .offer-state {font-size:12px; padding-inline:6px}
+  .row-actions button,.row-actions .pin {padding-inline:7px; font-size:12px; gap:4px}
+  .offer-toolbar {font-size:13px}
+  .offer-toolbar select {max-width:45%}
+  .editor-pair {grid-template-columns:1fr}
+  .offer-form .btn {padding-inline:10px}
+}
+
+.catalog-admin .admin-row {grid-template-columns:minmax(0,1fr) auto}
+.catalog-admin .row-actions {grid-column:auto; padding:0}
+.catalog-admin .offer-feedback:empty {margin:0}
+.catalog-admin .delete-action {color:#a8251c}
+.catalog-admin .delete-action:hover {background:#fff3f2; border-color:#e4aaa5}
+.catalog-admin .delete-confirm {background:#b22620; color:white}
+.catalog-admin .delete-confirm:hover {background:#951e18}
+.delete-note {margin-bottom:24px; line-height:1.6; overflow-wrap:anywhere}
+.photo-upload {display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px}
+.photo-upload button {font-size:14px; min-height:36px; gap:7px}
+.photo-upload small {width:100%}
+@media(max-width:600px) {
+  .catalog-admin .admin-row {grid-template-columns:minmax(0,1fr); gap:12px}
+  .catalog-admin .row-actions {padding-left:72px}
+}
+@media(max-width:380px) {
+  .catalog-admin .row-actions {padding-left:55px}
+  .catalog-admin .admin-title h1 {font-size:30px}
+  .catalog-admin .admin-title .btn {padding-inline:11px; gap:4px}
+}

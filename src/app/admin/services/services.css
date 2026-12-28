@@ -1,0 +1,13 @@
+.service-admin .link-icon {display:grid; place-items:center; flex-shrink:0; width:72px; aspect-ratio:1; border-radius:10px; color:#52637d; background:#f0f3f7}
+.service-proof {overflow-wrap:anywhere}
+.service-proof .service-image,.service-proof .service-title {max-width:340px}
+.service-proof .proof-label:not(:first-child) {margin-top:26px}
+.service-proof p {color:var(--color-muted); font-size:15px; line-height:1.55}
+.service-preview-link {display:flex; align-items:center; justify-content:space-between; gap:8px; padding-block:18px; border-block:1px solid #d7dce4; font-size:18px; font-weight:600}
+.service-preview-link svg {flex-shrink:0}
+@media(max-width:739px) {
+  .service-admin .link-icon {width:60px}
+}
+@media(max-width:380px) {
+  .service-admin .link-icon {width:46px}
+}
